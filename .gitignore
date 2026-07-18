@@ -10,7 +10,9 @@
 !/infra/
 !/scripts/
 !/src/
+!/diagrams/
 !/.gitignore
+!/README.md
 
 # Terraform
 **/.terraform/*
