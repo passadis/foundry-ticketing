@@ -1,0 +1,39 @@
+# Proxies to the api service via the Dapr sidecar's local service-invocation
+# API (http://localhost:3500/v1.0/invoke/<app-id>/method/<path>) instead of
+# ACA's internal-ingress FQDN. Dapr's sidecar-to-sidecar call handles mTLS,
+# discovery, and HTTP/1.1 itself over loopback — this sidesteps the whole
+# class of problems the FQDN+nginx-upstream approach ran into (bare app-name
+# DNS not resolving, HTTPS SNI needing proxy_ssl_name against a named
+# upstream block, nginx defaulting proxy_pass to HTTP/1.0 and tripping ACA's
+# HTTP/1.1-required internal ingress). Requires the frontend container app to
+# have its own `dapr { app_id = "frontend" }` block enabled (see
+# infra/modules/aca/main.tf) so this sidecar exists at all.
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+
+    location /chat {
+        proxy_pass http://localhost:3500/v1.0/invoke/api/method/chat;
+        proxy_buffering off;      # required for SSE streaming
+        proxy_read_timeout 120s;
+    }
+
+    location /tickets {
+        proxy_pass http://localhost:3500/v1.0/invoke/api/method/tickets;
+    }
+
+    location /healthz {
+        proxy_pass http://localhost:3500/v1.0/invoke/api/method/healthz;
+    }
+
+    # SPA fallback: unknown paths serve index.html so client-side routing
+    # (if added later) doesn't 404 on refresh.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

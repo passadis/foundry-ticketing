@@ -1,0 +1,22 @@
+# Copy this file to terraform.tfvars and fill in values for your subscription.
+
+prefix      = "helpdesk"
+environment = "dev"
+location    = "swedencentral"
+
+# Get with: az ad signed-in-user show --query id -o tsv
+deployer_principal_id = ""
+
+# Teams Workflow webhook URL for ticket notifications (see docs/architecture.md
+# for how to create it). Leave unset and the ticket-worker just logs a warning
+# instead of posting — nothing breaks without it.
+# teams_webhook_url = ""
+
+tags = {
+  project = "helpdesk-copilot"
+}
+
+foundry_model_name     = "gpt-4o-mini"
+foundry_model_version  = "2024-07-18"
+foundry_model_sku_name = "GlobalStandard"
+foundry_model_capacity = 30

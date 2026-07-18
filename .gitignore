@@ -1,0 +1,49 @@
+# --- Root allow-list -------------------------------------------------------
+# Ignore everything at the repository root by default, then re-include only
+# the four folders that should be tracked plus this .gitignore. README.md and
+# anything else added to the root later stays untracked until explicitly
+# un-ignored here. Build artifacts inside the kept folders are still ignored
+# by the patterns further down (they apply within the re-included folders).
+/*
+
+!/data/
+!/infra/
+!/scripts/
+!/src/
+!/.gitignore
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+!terraform.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
