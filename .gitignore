@@ -51,3 +51,6 @@ dist/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Anything (file or folder) whose name starts with "XX", at any depth
+XX*

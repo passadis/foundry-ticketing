@@ -17,7 +17,7 @@
 
 This isn't a chatbot demo wired to a single script. It's built, deployed, and debugged against real Azure infrastructure — including the RBAC gap and the reverse-proxy quirk documented in [Troubleshooting](#troubleshooting) below, both only found by actually driving traffic through the live deployment.
 
-## ✨ What makes this solution worth reading
+## ✨ Why this solution stands out
 
 - **🔍 Grounded, cited answers** — one Foundry Prompt Agent with a File Search tool over ten synthetic Contoso IT docs. No hallucinated policy; every self-service answer names its source file.
 - **🎫 Real escalation, not a toy** — the agent decides when a documented procedure requires a ticket (e.g., restricted-data access, lost devices) and calls a validated, idempotent `create_ticket` function tool.
